@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let tenSach = prompt("Nhập tên sách:");
+        let tacGia = prompt("Nhập tên tác giả:");
+        let namXuatBan = Number(prompt("Nhập năm xuất bản:"));
+
+        const namHienTai = 2026;
+
+        if (namHienTai === namXuatBan) {
+            console.log("Đây là sách mới!");
+        } else if (namHienTai - namXuatBan <= 5) {
+            console.log("Sách khá mới");
+        } else {
+            console.log("Sách đã cũ");
+        }
+    </script>
+</body>
+
+</html>

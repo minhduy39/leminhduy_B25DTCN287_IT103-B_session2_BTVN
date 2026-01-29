@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let tenNguoiDung = prompt("Nhập tên người dùng:");
+        let vaiTroRaw = prompt("Nhập vai trò (admin, student, guest):");
+        let soDu = Number(prompt("Nhập số dư tài khoản thẻ:"));
+        let trangThaiTheInput = prompt("Trạng thái thẻ (nhập 'true' nếu đang hoạt động):");
+        let soNgayQuaHan = Number(prompt("Nhập số ngày quá hạn trả sách (0 nếu đúng hạn):"));
+        let vaiTro = vaiTroRaw ? vaiTroRaw.trim().toLowerCase() : "";
+        let trangThaiThe = (trangThaiTheInput === "true");
+        let thongBaoQuyen = "";
+        switch (vaiTro) {
+            case "admin":
+                thongBaoQuyen = "Chào Admin, bạn có toàn quyền hệ thống";
+                break;
+            case "student":
+                thongBaoQuyen = "Chào sinh viên, bạn có thể mượn sách";
+                break;
+            case "guest":
+                thongBaoQuyen = "Chào khách, bạn chỉ có thể đọc tại chỗ";
+                break;
+            default:
+                thongBaoQuyen = "Lỗi: Vai trò không hợp lệ!";
+        }
+        let ketQuaMuon = "";
+        let lyDoTuChoi = "";
+        if (tenNguoiDung && (vaiTro === "student" || vaiTro === "admin") && soDu > 0 && trangThaiThe === true) {
+            ketQuaMuon = "ĐƯỢC PHÉP MƯỢN SÁCH";
+        } else {
+            ketQuaMuon = "YÊU CẦU BỊ TỪ CHỐI";
+            if (!tenNguoiDung) lyDoTuChoi = "Tên không được để trống";
+            else if (vaiTro !== "student" && vaiTro !== "admin") lyDoTuChoi = "Vai trò không có quyền mượn";
+            else if (soDu <= 0) lyDoTuChoi = "Tài khoản hết tiền";
+            else if (!trangThaiThe) lyDoTuChoi = "Thẻ đang bị khóa";
+        }
+        let tienPhat = 0;
+        let tinhTrangTra = "";
+        let canhBaoKhoa = "";
+
+        if (soNgayQuaHan <= 0) {
+            tinhTrangTra = "Trả đúng hạn";
+            tienPhat = 0;
+        } else if (soNgayQuaHan <= 5) {
+            tinhTrangTra = `Quá hạn ${soNgayQuaHan} ngày`;
+            tienPhat = soNgayQuaHan * 5000;
+        } else if (soNgayQuaHan <= 10) {
+            tinhTrangTra = `Quá hạn ${soNgayQuaHan} ngày`;
+            tienPhat = soNgayQuaHan * 10000;
+        } else {
+            tinhTrangTra = `Quá hạn ${soNgayQuaHan} ngày`;
+            tienPhat = 200000;
+            canhBaoKhoa = " - TÀI KHOẢN BỊ KHÓA";
+        }
+        console.log(`
+        --- HỆ THỐNG MƯỢN TRẢ ---
+        Người dùng: ${tenNguoiDung.toUpperCase()}
+        Quyền hạn: ${thongBaoQuyen}
+        Kết quả mượn: ${ketQuaMuon} ${lyDoTuChoi ? "(" + lyDoTuChoi + ")" : ""}
+        Tình trạng trả sách: ${tinhTrangTra}${canhBaoKhoa}
+        Tiền phạt: ${tienPhat} VNĐ
+        `);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let tenSach = prompt("Nhập tên sách:");
+        let theLoai = prompt("Nhập thể loại sách (Ví dụ: Khoa học, Lịch sử, Văn học, Truyện):");
+        let tinhTrang = prompt("Tình trạng sách (Nhập 'co san' hoặc 'da muon'):");
+        theLoai = theLoai.trim();
+        tinhTrang = tinhTrang.trim().toLowerCase();
+        if (theLoai === "Khoa học" || theLoai === "Lịch sử") {
+            if (tinhTrang === "co san") {
+                console.log("Sách này có sẵn trong thư viện.");
+            } else {
+                console.log("Sách đã được mượn.");
+            }
+        }
+        else if (theLoai === "Văn học" || theLoai === "Truyện") {
+            console.log("Sách này có thể đọc giải trí.");
+        }
+        else {
+            console.log("Thể loại sách chưa được phân loại.");
+        }
+    </script>
+</body>
+
+</html>
